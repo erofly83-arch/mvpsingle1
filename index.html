@@ -46,22 +46,10 @@
   --amber:        #D97706;
   --amber-bg:     #FFFBEB;
 
-  /* Legacy compat aliases */
+  /* Legacy compat aliases (used in inline styles) */
   --c-green:      var(--accent);
   --c-green-dark: var(--accent-dark);
-  --c-green-text: var(--accent-dark);
-  --c-green-bg:   var(--accent-bg);
-  --c-green-lite: var(--accent-lite);
-  --c-red:        var(--red);
-  --c-red-bg:     var(--red-bg);
-  --c-warn:       var(--amber);
-  --c-warn-dark:  #B45309;
-  --c-blue:       var(--accent);
-  --c-blue-bg:    var(--accent-lite);
-  --c-text:       var(--text-primary);
-  --c-muted:      var(--text-secondary);
   --c-border:     var(--border);
-  --c-bg:         var(--surface-alt);
 
   /* Layout */
   --sidebar-w:    220px;
@@ -212,8 +200,6 @@ body {
   font-size: 14px;
   flex-shrink: 0;
 }
-.nav-tab-sep { display: none; }
-
 .sidebar-footer {
   padding: 12px 16px;
   border-top: 1px solid var(--border);
@@ -347,16 +333,6 @@ h1 {
   height: auto !important;
 }
 
-.btn-green {
-  background: var(--accent);
-  color: #fff;
-  border-color: var(--accent-dark);
-}
-.btn-green:hover:not(:disabled) {
-  background: var(--accent-dark);
-  color: #fff;
-}
-
 /* ══════════════════════════════════════════
    MODALS
    ══════════════════════════════════════════ */
@@ -383,7 +359,6 @@ h1 {
 }
 .modal-inner.w380 { width: 380px; }
 .modal-inner.w400 { width: 400px; }
-.modal-inner.w540 { width: 540px; }
 .modal-inner.w560 { width: 560px; }
 .modal-inner.w640 { width: 640px; max-height: 90vh; overflow-y: auto; }
 
@@ -438,7 +413,6 @@ h1 {
   flex-direction: column;
   gap: 12px;
 }
-.modal-body-scroll { max-height: 70vh; overflow-y: auto; }
 .modal-body-pad { padding: 16px; }
 
 .modal-footer {
@@ -494,144 +468,13 @@ h1 {
 .modal-field--red input,
 .modal-field--red textarea { border-color: #FCA5A5; }
 
-.modal-info-block {
-  font-size: var(--fz-md);
-  color: var(--text-secondary);
-  padding: 8px 12px;
-  background: var(--accent-lite);
-  border-radius: var(--radius);
-  border-left: 3px solid var(--accent);
-  margin-bottom: 4px;
-}
-
 /* ══════════════════════════════════════════
-   TOP PANEL / UPLOAD CARDS
+   UPLOAD STATUS — used by JS className
    ══════════════════════════════════════════ */
-.top-panel {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  margin-bottom: 14px;
-  align-items: stretch;
-}
-.upload-section { display: contents; }
-
-.upload-card {
-  background: var(--surface-alt);
-  border-radius: var(--radius-md);
-  padding: 10px 12px;
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 160px;
-  min-width: 140px;
-  transition: border-color 150ms, box-shadow 150ms;
-  box-shadow: var(--shadow-sm);
-}
-.upload-card:hover { border-color: var(--accent); }
-.upload-card.my-price  { border-color: var(--accent); background: var(--accent-lite); }
-.upload-card.my-price:hover  { border-color: var(--accent-dark); box-shadow: 0 2px 8px rgba(59,111,212,.12); }
-.upload-card.suppliers { border-color: #93C5FD; background: #EFF6FF; }
-.upload-card.suppliers:hover { border-color: var(--accent); }
-.upload-card.synonyms  { border-color: #FDE68A; background: var(--amber-bg); }
-.upload-card.synonyms:hover { border-color: var(--amber); }
-
-.upload-label {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: var(--fz-xs);
-  font-weight: 700;
-  color: #374151;
-  margin-bottom: 7px;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-}
-.upload-label-hint { font-weight: 400; font-size: 10px; color: var(--amber); text-transform: none; letter-spacing: 0; }
-.upload-card.my-price  .upload-label { color: var(--accent-dark); }
-.upload-card.suppliers .upload-label { color: #1D4ED8; }
-.upload-card.synonyms  .upload-label { color: #92400E; }
-
-.upload-status { font-size: var(--fz-xs); margin-top: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .upload-status--idle  { color: var(--text-muted); }
 .upload-status--ok    { color: var(--green); font-weight: 600; }
 .upload-status--error { color: var(--red); }
 
-.file-input-wrapper { position: relative; }
-.file-input-wrapper input[type="file"] { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
-.file-input-display {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 10px;
-  background: var(--surface);
-  border-radius: var(--radius);
-  font-size: var(--fz-sm);
-  font-weight: 500;
-  color: var(--accent);
-  cursor: pointer;
-  border: 1px solid var(--border-strong);
-  transition: background 100ms, border-color 100ms;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.file-input-display:hover { background: var(--accent-lite); border-color: var(--accent); }
-.upload-card.my-price  .file-input-display { color: var(--accent-dark); border-color: #BFDBFE; }
-.upload-card.suppliers .file-input-display { color: #1D4ED8; border-color: #BFDBFE; }
-
-/* JSON syn buttons */
-.syn-json-btns { display: flex; gap: 6px; margin-bottom: 6px; }
-.syn-json-btn-wrap { flex: 1; position: relative; }
-.syn-json-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 7px 5px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  border: 1px solid #FDE68A;
-  color: #92400E;
-  background: var(--surface);
-  width: 100%;
-  font-family: 'Inter', sans-serif;
-  transition: background 100ms;
-}
-.syn-json-btn:hover { background: var(--amber-bg); border-color: var(--amber); }
-.syn-json-btn-icon { font-size: 15px; line-height: 1; }
-.syn-json-btn-label { font-size: var(--fz-xs); font-weight: 600; white-space: nowrap; }
-
-/* ══════════════════════════════════════════
-   INFO CARDS
-   ══════════════════════════════════════════ */
-.info-grid { display: contents; }
-.info-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-  color: var(--text-primary);
-  border-left: 3px solid var(--accent);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  flex: 1 1 120px;
-  min-width: 100px;
-  box-shadow: var(--shadow-sm);
-}
-.info-card:nth-child(2) { border-left-color: #60A5FA; }
-.info-card:nth-child(3) { border-left-color: #34D399; }
-.info-card:nth-child(4) { border-left-color: var(--amber); }
-.info-value {
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: 22px;
-  font-weight: 600;
-  margin-bottom: 2px;
-  color: var(--accent);
-  line-height: 1.1;
-}
-.info-label { font-size: var(--fz-xs); color: #4B5563; font-weight: 600; text-transform: uppercase; letter-spacing: 0.3px; }
 
 /* ══════════════════════════════════════════
    SEARCH — unified style above all tables
@@ -726,13 +569,6 @@ h1 {
   border-color: var(--accent-dark);
 }
 .controls-group.export-group .btn:hover:not(:disabled) { background: var(--accent-dark); }
-.controls-group.export-group .btn:disabled {
-  background: #93C5FD;
-  color: #DBEAFE;
-  border-color: #60A5FA;
-  cursor: not-allowed;
-  opacity: 0.7;
-}
 .controls-group.danger-group { background: var(--red-bg); border-color: #FCA5A5; }
 .controls-group.danger-group .controls-group-label { color: var(--red); }
 .controls-group.danger-group .btn-danger {
@@ -837,20 +673,6 @@ table.data-table tbody td:last-child { border-right: none; }
 }
 .restore-column-btn:hover { background: var(--amber-bg); border-color: var(--amber); }
 
-/* Legend */
-.legend-panel {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: flex-start;
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 8px 12px;
-  margin-bottom: 10px;
-  font-size: var(--fz-sm);
-}
-
 /* ══════════════════════════════════════════
    COLUMN HEADERS (price table) — CLEAN REDESIGN
    ══════════════════════════════════════════ */
@@ -863,11 +685,12 @@ table.data-table tbody td:last-child { border-right: none; }
   text-transform: none;
   letter-spacing: 0;
   font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
-#monitorTable thead th:first-child { background: #E8EBF0; border-right: 1px solid #D1D5DB; }
+#monitorTable thead th:first-child { background: #E8EBF0; border-right: 1px solid #D1D5DB; z-index: 6; }
 #monitorTable thead th:last-child { border-right: none; }
-#monitorTable thead th { position: sticky; top: 0; z-index: 5; }
-#monitorTable thead th:first-child { z-index: 6; }
 #mainTableWrap #mainTable td { padding: 4px 8px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border); vertical-align: middle; font-size: var(--fz-md); color: var(--text-primary); font-family: Consolas, 'Courier New', monospace; }
 /* Name column stays proportional font */
 #mainTable td.col-name, #mainTable td.col-name * { font-family: 'Inter', sans-serif; font-size: var(--fz-md); }
@@ -902,7 +725,6 @@ table.data-table tbody td:last-child { border-right: none; }
 #mainTable th .column-header { min-height: auto; padding: 5px 8px; white-space: normal; }
 #mainTable th .column-name-text { white-space: normal; word-break: break-word; }
 
-.column-header-inner,
 .column-header { padding: 6px 8px; display: flex; flex-direction: column; gap: 2px; min-height: 40px; justify-content: center; }
 #monitorTable thead th.col-barcode, #monitorTable thead th.col-name { padding: 8px 10px; }
 .column-header-title { display: flex; align-items: flex-start; gap: 3px; }
@@ -992,35 +814,41 @@ table.data-table tbody td:last-child { border-right: none; }
 .barcode-cell { display: flex; align-items: center; gap: 4px; }
 .barcode-text { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: Consolas, 'Courier New', monospace; font-size: var(--fz-md); }
 .copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--border);
   background: var(--surface-alt);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
   padding: 2px 6px;
   font-size: var(--fz-xs);
   cursor: pointer;
-  color: #374151;
+  color: var(--text-secondary);
   flex-shrink: 0;
-  transition: background 100ms;
+  transition: background 100ms, border-color 100ms, color 100ms;
 }
 .copy-btn:hover { background: var(--accent-lite); border-color: var(--accent); color: var(--accent); }
 .hidden-barcode-col { display: none; }
 .bc-in-db-badge { font-size: 13px; cursor: default; flex-shrink: 0; opacity: .85; }
 .bc-add-db-btn {
-  font-size: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
   font-weight: 700;
   font-family: 'Inter', sans-serif;
-  background: var(--accent-lite);
+  background: var(--surface);
   color: var(--accent-dark);
-  border: 1px solid #BFDBFE;
-  border-radius: var(--radius);
-  padding: 1px 5px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 2px 6px;
   cursor: pointer;
   flex-shrink: 0;
   white-space: nowrap;
   line-height: 1.4;
-  transition: background 100ms, border-color 100ms;
+  transition: background 100ms, border-color 100ms, color 100ms;
 }
-.bc-add-db-btn:hover { background: #DBEAFE; border-color: var(--accent); color: var(--accent-dark); }
+.bc-add-db-btn:hover { background: var(--accent-lite); border-color: var(--accent); color: var(--accent-dark); }
 
 /* Empty state */
 .empty-state { text-align: center; padding: 48px 20px; color: var(--text-muted); }
@@ -1058,7 +886,6 @@ table.data-table tbody td:last-child { border-right: none; }
   border-radius: var(--radius-md);
   margin-bottom: 10px;
 }
-.mf-panel-label { font-size: var(--fz-sm); font-weight: 700; color: #374151; text-transform: uppercase; letter-spacing: 0.3px; white-space: nowrap; padding-top: 2px; }
 .mf-chip {
   display: inline-flex;
   align-items: center;
@@ -1128,9 +955,14 @@ table.data-table tbody td:last-child { border-right: none; }
 .mstat-val { font-family: Consolas, 'Courier New', monospace; font-size: 20px; font-weight: 600; color: var(--text-primary); line-height: 1.2; }
 .mstat-lbl { font-size: var(--fz-xs); color: #4B5563; text-transform: uppercase; white-space: nowrap; }
 
-#matcherTable td { font-size: var(--fz-md); padding: 6px 10px; border: 1px solid var(--border); vertical-align: middle; }
-#matcherTableWrap { overflow-y: auto; max-height: calc(100vh - 290px); min-height: 200px; }
-#matcherTable { width: 100%; border-collapse: collapse; table-layout: fixed; }
+#matcherTable td { font-size: var(--fz-md); padding: 5px 10px; border: 1px solid var(--border); vertical-align: middle; }
+#matcherTable tr.mp-a td { background: var(--surface); border-top: 2px solid #8B9EB7 !important; }
+#matcherTable tr.mp-b td { background: var(--surface-alt); border-bottom: 1px solid var(--border); }
+#matcherTable tr.mp-a:hover td,
+#matcherTable tr.mp-b:hover td { background: var(--accent-lite) !important; }
+#matcherTableWrap { overflow-y: auto; overflow-x: auto; max-height: calc(100vh - 290px); min-height: 200px; width: 100%; min-width: 0; }
+#matcherTable { min-width: 520px; border-collapse: collapse; table-layout: fixed; max-width: none; }
+#pane-matcher .container { overflow: hidden; }
 .mvs-spacer-row td { padding: 0 !important; border: none !important; background: transparent !important; }
 
 .m-score-hi  { color: var(--green); font-weight: 700; }
@@ -1147,19 +979,25 @@ table.data-table tbody td:last-child { border-right: none; }
 }
 .m-tag-new   { background: var(--accent-bg); color: var(--accent-dark); border-color: #BFDBFE; }
 .m-tag-syn   { background: var(--amber-bg); color: #92400E; border-color: #FDE68A; }
-.m-tag-mrg   { background: var(--accent-lite); color: #1E3A5F; border-color: #BFDBFE; }
-.m-tag-known { background: #F5F3FF; color: #5B21B6; border-color: #DDD6FE; }
+.m-tag-mrg   { background: var(--accent-lite); color: #1E3A5F; border-color: #BFDBFE; font-size: 14px; padding: 1px 5px; }
 .src-lbl { font-size: var(--fz-xs); color: var(--text-secondary); max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
 .m-ibtn {
-  background: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
   border: 1px solid var(--border-strong);
-  padding: 3px 8px;
+  padding: 3px 10px;
   cursor: pointer;
-  font-size: var(--fz-base);
-  border-radius: var(--radius);
-  transition: background 100ms;
+  font-size: var(--fz-md);
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  border-radius: var(--radius-md);
+  transition: background 100ms, border-color 100ms, color 100ms;
+  color: var(--text-primary);
+  white-space: nowrap;
 }
-.m-ibtn:hover { background: var(--accent-lite); border-color: var(--accent); }
+.m-ibtn:hover { background: var(--accent-lite); border-color: var(--accent); color: var(--accent); }
 
 /* ══════════════════════════════════════════
    SYNONYM DB — BARCODES
@@ -1249,14 +1087,19 @@ table.data-table tbody td:last-child { border-right: none; }
 }
 .inp-add-syn:focus { outline: none; border-color: var(--accent); border-style: solid; }
 .je-del-btn {
-  background: none;
-  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
   padding: 2px 7px;
   cursor: pointer;
   font-size: var(--fz-base);
-  border-radius: var(--radius);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  transition: background 100ms, border-color 100ms, color 100ms;
 }
-.je-del-btn:hover { background: var(--red-bg); border-color: var(--red); }
+.je-del-btn:hover { background: var(--red-bg); border-color: var(--red); color: var(--red); }
 
 /* ══════════════════════════════════════════
    SUBTABS
@@ -1299,43 +1142,12 @@ table.data-table tbody td:last-child { border-right: none; }
 .subtab-badge--purple { background: #7C3AED; color: #fff; }
 
 /* ══════════════════════════════════════════
-   BRANDS (legacy card rules kept for compat)
+   BRANDS
    ══════════════════════════════════════════ */
 .brand-search-row .search-input { flex: 1; }
-.brand-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; padding-bottom: 80px; }
-.brand-card {
-  background: var(--surface-alt);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr auto;
-  gap: 8px;
-  align-items: start;
-  transition: border-color 150ms, background 150ms;
-}
-.brand-card:hover { border-color: var(--accent); background: var(--accent-lite); }
-.brand-card-label { font-size: var(--fz-xs); font-weight: 700; color: #4B5563; text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 3px; }
 .brand-canonical { font-size: var(--fz-base); font-weight: 700; color: var(--accent-dark); word-break: break-all; }
 .brand-syns { font-size: var(--fz-md); color: var(--text-primary); line-height: 1.5; word-break: break-word; }
 .brand-antonyms { font-size: var(--fz-md); color: var(--red); line-height: 1.5; word-break: break-word; }
-.brand-card-actions { display: flex; gap: 4px; align-self: center; }
-.brand-card--conflict { border-color: #FCA5A5; background: var(--red-bg); }
-.brand-card--conflict:hover { border-color: var(--red); }
-.brand-conflict-bar {
-  grid-column: 1 / -1;
-  background: var(--red-bg);
-  border: 1px solid #FCA5A5;
-  border-radius: var(--radius);
-  padding: 6px 10px;
-  font-size: var(--fz-sm);
-  color: #991B1B;
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-}
-.brand-conflict-bar-icon { flex-shrink: 0; font-size: var(--fz-base); }
-.brand-conflict-bar-text { flex: 1; line-height: 1.5; }
 .brand-empty { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: var(--fz-base); }
 
 /* Brand edit modal */
@@ -1371,121 +1183,12 @@ table.data-table tbody td:last-child { border-right: none; }
 .bc-modal-syn-file { font-size: var(--fz-sm); color: var(--text-secondary); flex: 1; }
 .bc-modal-footer { display: flex; justify-content: flex-end; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--border); background: var(--surface-alt); flex-shrink: 0; }
 
-/* ══════════════════════════════════════════
-   AI SECTION
-   ══════════════════════════════════════════ */
-.ai-section { background: #FAF5FF; border: 1px solid #DDD6FE; border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 12px; }
-.ai-section-title { font-size: var(--fz-base); font-weight: 700; color: #5B21B6; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-.ai-prompt-box {
-  background: #1E1E2E;
-  color: #CDD6F4;
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: var(--fz-sm);
-  line-height: 1.6;
-  white-space: pre-wrap;
-  word-break: break-word;
-  max-height: 180px;
-  overflow-y: auto;
-  margin-bottom: 8px;
-  border: 1px solid #5B21B6;
-}
-.ai-input-area {
-  width: 100%;
-  height: 140px;
-  font-family: Consolas, 'Courier New', monospace;
-  font-size: var(--fz-md);
-  padding: 8px;
-  border: 1px solid #DDD6FE;
-  border-radius: var(--radius-md);
-  resize: vertical;
-  background: var(--surface);
-  margin-bottom: 6px;
-  color: var(--text-primary);
-}
-.ai-input-area:focus { outline: none; border-color: #7C3AED; }
-.ai-steps { font-size: var(--fz-sm); color: #6D28D9; margin-bottom: 8px; line-height: 1.7; }
-.ai-steps b { color: #4C1D95; }
+
 
 /* ══════════════════════════════════════════
    PREPARE PANE (OBREZATEL)
    ══════════════════════════════════════════ */
-#pane-prepare .obr-empty-state {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: calc(100vh - 43px);
-  padding: 20px;
-  background: var(--bg);
-}
-#pane-prepare .obr-empty-inner {
-  background: var(--surface);
-  border-radius: var(--radius-lg);
-  padding: 40px 36px;
-  box-shadow: var(--shadow-md);
-  text-align: center;
-  max-width: 440px;
-  width: 100%;
-  border: 1px solid var(--border);
-}
-#pane-prepare .obr-empty-inner h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-#pane-prepare .obr-empty-inner p  { font-size: var(--fz-base); color: var(--text-secondary); margin-top: 8px; line-height: 1.5; }
-#pane-prepare .obr-empty-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
-
 #pane-prepare .obr-container { background: var(--surface); overflow: hidden; }
-
-#pane-prepare .xl-titlebar {
-  background: #1E3A5F;
-  padding: 0 12px;
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  flex-wrap: nowrap;
-  border-bottom: 1px solid rgba(0,0,0,.2);
-  min-height: 44px;
-}
-#pane-prepare .xl-titlebar-left  { display: flex; align-items: center; gap: 8px; flex: 1; }
-#pane-prepare .xl-titlebar-right { display: flex; align-items: stretch; gap: 2px; flex-wrap: nowrap; }
-#pane-prepare .xl-title    { font-size: var(--fz-base); font-weight: 700; color: #fff; white-space: nowrap; padding: 0 8px; }
-#pane-prepare .xl-filename { font-size: var(--fz-sm); color: rgba(255,255,255,.65); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 260px; }
-#pane-prepare .obr-type-badge {
-  font-size: var(--fz-xs);
-  font-weight: 700;
-  padding: 2px 9px;
-  border-radius: 10px;
-  background: rgba(255,255,255,.15);
-  color: rgba(255,255,255,.9);
-  white-space: nowrap;
-  align-self: center;
-}
-#pane-prepare .obr-type-badge.my-price { background: #FDE68A; color: #78350F; }
-
-#pane-prepare .xl-nav-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 0 14px;
-  height: 100%;
-  color: rgba(255,255,255,.65);
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  font-size: var(--fz-sm);
-  font-weight: 500;
-  font-family: 'Inter', sans-serif;
-  cursor: pointer;
-  user-select: none;
-  white-space: nowrap;
-  transition: color 100ms, background 100ms;
-  position: relative;
-}
-#pane-prepare .xl-nav-btn:hover:not(:disabled) { color: rgba(255,255,255,.95); background: rgba(255,255,255,.07); }
-#pane-prepare .xl-nav-btn.accent { color: #93C5FD; border-bottom-color: #60A5FA; font-weight: 700; }
-#pane-prepare .xl-nav-btn.accent:hover:not(:disabled) { color: #fff; }
-#pane-prepare .xl-nav-btn:disabled { color: rgba(255,255,255,.3); cursor: not-allowed; }
-#pane-prepare .xl-nav-btn input[type=file] { position: absolute; opacity: 0; inset: 0; cursor: pointer; width: 100%; height: 100%; }
-#pane-prepare .xl-nav-sep { width: 1px; background: rgba(255,255,255,.15); margin: 8px 2px; flex-shrink: 0; }
 
 #pane-prepare .xl-sheets { display: none; align-items: center; gap: 6px; padding: 0 8px; }
 #pane-prepare .xl-sheets select { padding: 3px 8px; border: 1px solid rgba(255,255,255,.3); border-radius: var(--radius); font-size: var(--fz-md); font-family: 'Inter', sans-serif; background: rgba(255,255,255,.12); color: #fff; }
@@ -1521,7 +1224,6 @@ table.data-table tbody td:last-child { border-right: none; }
   transition: background 100ms, border-color 100ms;
 }
 #pane-prepare .xl-btn:hover:not(:disabled) { background: var(--accent-lite); border-color: var(--accent); color: var(--accent); }
-#pane-prepare .xl-btn:disabled { background: var(--surface-alt); color: var(--text-muted); cursor: not-allowed; border-color: var(--border); opacity: 0.6; }
 #pane-prepare .xl-btn-accent { background: var(--accent); color: #fff !important; border-color: var(--accent-dark); font-weight: 600; }
 #pane-prepare .xl-btn-accent:hover:not(:disabled) { background: var(--accent-dark) !important; }
 #pane-prepare .xl-btn .xl-icon { font-size: 13px; }
@@ -1538,15 +1240,6 @@ table.data-table tbody td:last-child { border-right: none; }
 }
 #pane-prepare .xl-stat { display: flex; align-items: center; gap: 5px; }
 #pane-prepare .xl-stat b { color: var(--text-primary); font-weight: 600; }
-#pane-prepare .xl-hint {
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  padding: 8px 14px;
-  font-size: var(--fz-md);
-  color: #374151;
-  line-height: 1.5;
-}
-#pane-prepare .xl-hint b { color: var(--text-primary); }
 #pane-prepare .xl-queue { background: var(--accent-bg); border: 1px solid #BFDBFE; border-radius: var(--radius); padding: 6px 12px; font-size: var(--fz-md); color: var(--accent-dark); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 #pane-prepare .xl-queue b { font-weight: 700; }
 #pane-prepare .queue-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
@@ -1583,32 +1276,6 @@ table.data-table tbody td:last-child { border-right: none; }
   white-space: nowrap;
   color: var(--text-primary);
 }
-#pane-prepare .xl-selected { background: var(--accent-bg) !important; }
-#pane-prepare .xl-assigned { background: #EFF6FF !important; color: var(--accent); font-weight: 600; }
-#pane-prepare .xl-row-skip { background: #FFF1F2 !important; opacity: .5; }
-#pane-prepare .xl-row-subhdr { background: #FFFBEB !important; }
-#pane-prepare .xl-row-subhdr td { font-weight: 700; color: #92400E; font-style: italic; }
-
-/* Column header in prepare pane — REDESIGNED */
-#pane-prepare .col-assigned { cursor: pointer; }
-#pane-prepare .col-hdr {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2px;
-  padding: 4px 6px;
-  user-select: none;
-}
-#pane-prepare .col-role-badge {
-  padding: 1px 8px;
-  border-radius: 10px;
-  font-size: var(--fz-xs);
-  font-weight: 700;
-  white-space: nowrap;
-}
-#pane-prepare .col-role-badge.assigned { background: var(--accent); color: #fff; }
-#pane-prepare .col-role-badge.unassigned { background: var(--surface-alt); color: var(--text-muted); border: 1px dashed var(--border); }
-
 /* Rename wrapper + dropdown — fixed modern design */
 #pane-prepare .rename-wrapper {
   position: relative;
@@ -1797,9 +1464,6 @@ table.data-table tbody td:last-child { border-right: none; }
 .skipped-table th { position: sticky; top: 0; z-index: 2; cursor: default; background: #E2E8F0; }
 .skipped-sum { font-size: var(--fz-md); color: var(--text-secondary); margin-bottom: 6px; }
 
-/* JSON settings banner */
-.obr-json-load-banner { background: var(--amber-bg); border: 1px solid #FDE68A; border-radius: var(--radius-md); padding: 9px 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: var(--fz-md); color: #92400E; }
-
 /* Next step modal */
 #obrNextStepModal { position: fixed; inset: 0; background: rgba(26,29,35,.45); display: none; align-items: center; justify-content: center; z-index: 9000; backdrop-filter: blur(2px); }
 #obrNextStepModal.visible { display: flex; }
@@ -1869,10 +1533,6 @@ table.data-table tbody td:last-child { border-right: none; }
 /* ══════════════════════════════════════════
    MISC SHARED COMPONENTS
    ══════════════════════════════════════════ */
-/* Delta badges */
-.delta-up { color: var(--red); font-weight: 700; font-family: Consolas, 'Courier New', monospace; }
-.delta-down { color: var(--green); font-weight: 700; font-family: Consolas, 'Courier New', monospace; }
-
 /* Loaded files bar in prepare */
 #obr-loaded-files {
   display: none;
@@ -1885,10 +1545,6 @@ table.data-table tbody td:last-child { border-right: none; }
   flex-wrap: wrap;
   align-items: center;
 }
-
-/* Progress bar */
-.progress-bar-wrap { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
-.progress-bar-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width 200ms; }
 
 /* Focus visible */
 :focus-visible {
@@ -1925,10 +1581,8 @@ button:not(:disabled),
 .nav-tab,
 .syn-subtab,
 .modal-tab,
-.file-input-wrapper,
 .monitor-slot-file-btn,
 .monitor-slot-dl-btn,
-.syn-json-btn,
 .col-header-btn,
 .copy-btn,
 .bc-add-db-btn,
@@ -1941,7 +1595,6 @@ a { cursor: pointer; }
 
 /* Responsive (desktop only per spec) */
 @media (max-width: 900px) {
-  .top-panel { flex-wrap: wrap; }
   .container { margin: 8px; padding: 14px; }
 }
 
@@ -2420,6 +2073,77 @@ a { cursor: pointer; }
 .obr-cleared-btns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
 /* ══════════════════════════════════════════
+   SUPPLIER FILE LIST (monitor slot + sidebar)
+   ══════════════════════════════════════════ */
+.sup-file-list { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; margin-top: 4px; max-height: 120px; overflow-y: auto; }
+.sup-file-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 3px 6px;
+  font-size: var(--fz-xs);
+}
+.sup-file-row-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-primary); font-weight: 500; }
+.sup-file-row-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 1px 5px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 100ms, background 100ms, border-color 100ms;
+}
+.sup-file-row-del:hover { color: var(--red); background: var(--red-bg); border-color: var(--red); }
+
+/* Sidebar supplier items with delete */
+.sf-supplier-row { display: flex; align-items: center; gap: 4px; }
+.sf-supplier-row .sf-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sf-supplier-del {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 1px 5px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 100ms, background 100ms, border-color 100ms;
+}
+.sf-supplier-del:hover { color: var(--red); background: var(--red-bg); border-color: var(--red); }
+
+/* Matcher file panel: JSON toggle + supplier list */
+.mf-json-row {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: var(--fz-xs);
+  cursor: pointer;
+  user-select: none;
+  transition: background 100ms;
+}
+.mf-json-row:hover { background: var(--accent-lite); }
+.mf-json-row.disabled { opacity: 0.5; text-decoration: line-through; }
+.mf-json-toggle { width: 14px; height: 14px; flex-shrink: 0; accent-color: var(--accent); cursor: pointer; }
+.mf-json-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-secondary); }
+.mf-json-label strong { color: var(--text-primary); font-weight: 600; }
+.mf-panel-section-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--text-secondary); padding: 4px 0 2px; }
+
+/* ══════════════════════════════════════════
    DISABLED BUTTONS OVERRIDE
    ══════════════════════════════════════════ */
 .btn:disabled {
@@ -2519,7 +2243,7 @@ a { cursor: pointer; }
       </div>
     </div>
     <div class="sidebar-files-suppliers-list" id="sfSuppliersList" style="display:none;"></div>
-  </div>
+  </div><!-- /sidebar-files-section -->
 
   <div class="sidebar-footer">
     <span id="unifiedUnsaved" class="unified-unsaved" title="Несохранённые изменения в базе синонимов">● Не сохранено</span>
@@ -2554,7 +2278,7 @@ a { cursor: pointer; }
       <span style="font-size:var(--fz-sm);color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:300px;" id="obrFileNameDisplay"></span>
       <!-- Листы -->
       <div class="xl-sheets" id="obrSheetSelector" style="margin-left:auto;">
-        <label style="font-size:var(--fz-sm);color:#555;">Лист:</label>
+        <label for="obrSheetSelect" style="font-size:var(--fz-sm);color:#555;">Лист:</label>
         <select id="obrSheetSelect" style="padding:3px 6px;border:1px solid var(--c-border);border-radius:var(--radius);font-size:var(--fz-sm);font-family:inherit;background:#fff;"></select>
       </div>
     </div>
@@ -2629,9 +2353,13 @@ a { cursor: pointer; }
       <div class="obr-cleared-inner">
         <div style="font-size:40px;margin-bottom:12px;" id="obrClearedIcon">📂</div>
         <h3 id="obrClearedTitle">Подготовка файлов</h3>
-        <p id="obrClearedDesc">Загрузите прайс поставщика или свой прайс для настройки столбцов и передачи в мониторинг.</p>
+        <p id="obrClearedDesc">Сначала загрузите JSON — он применит настройки столбцов и базу синонимов. Затем откройте прайс для настройки.</p>
         <div class="obr-cleared-btns">
-          <button class="btn btn-success" id="obrClearedSupplierBtn" style="position:relative;">
+          <button class="btn btn-success" id="obrClearedJsonBtn" style="position:relative;" title="Загрузить JSON с настройками столбцов и синонимами">
+            📋 Загрузить JSON
+            <input type="file" id="obrClearedJsonInput" accept=".json" style="position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;">
+          </button>
+          <button class="btn" id="obrClearedSupplierBtn" style="position:relative;">
             📦 Прайс поставщика
             <input type="file" id="obrClearedFileInput" accept=".xlsx,.xls,.xlsb,.xlsm,.xml,.csv,.ods,.fods,.txt,.dbf,.dif,.sylk,.prn" multiple style="position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;">
           </button>
@@ -2639,18 +2367,12 @@ a { cursor: pointer; }
             🏷️ Мой прайс
             <input type="file" id="obrClearedFileInputMyPrice" accept=".xlsx,.xls,.xlsb,.xlsm,.xml,.csv,.ods,.fods,.txt,.dbf,.dif,.sylk,.prn" style="position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;">
           </button>
-          <button class="btn" id="obrClearedJsonBtn" style="position:relative;" title="Загрузить JSON-настройки">
-            📋 Загрузить JSON
-            <input type="file" id="obrClearedJsonInput" accept=".json" style="position:absolute;opacity:0;inset:0;cursor:pointer;width:100%;height:100%;">
-          </button>
         </div>
       </div>
     </div>
 
     <!-- Hint / пустое состояние -->
-    <div class="xl-hint" id="obrMainHint">
-      <b>Как работать:</b> откройте файл через кнопки в шапке (📦 Прайс поставщика или 🏷️ Мой прайс), затем кликайте по заголовкам столбцов и выбирайте названия. Нажмите «Сохранить CSV» — файл сразу передастся в мониторинг.
-    </div>
+    <div class="xl-hint" id="obrMainHint" style="display:none;"></div>
 
 
 
@@ -2667,7 +2389,7 @@ a { cursor: pointer; }
     </div>
 
     <!-- Load more -->
-    <div class="xl-load-more" id="obrLoadMoreContainer">
+    <div class="xl-load-more" id="obrLoadMoreContainer" style="display:none;">
       <button class="btn" id="obrLoadMoreBtn" data-tip="Показать все строки.">
         Показать все строки (ещё <span id="obrRemainingRows">0</span>)
       </button>
@@ -2717,7 +2439,8 @@ a { cursor: pointer; }
         <span class="monitor-slot-icon">📦</span>
         <span class="monitor-slot-label">Прайсы поставщиков</span>
       </div>
-      <div id="competitorStatus" class="monitor-slot-status" style="margin-bottom:6px;">Не загружены</div>
+      <div id="competitorStatus" class="monitor-slot-status" style="margin-bottom:4px;">Не загружены</div>
+      <div id="monitorSupplierFileList" class="sup-file-list" style="display:none;margin-bottom:4px;"></div>
       <div class="monitor-slot-file-btn" title="Загрузить файлы поставщиков (несколько)">
         <span>📁</span> Загрузить файлы
         <input type="file" id="competitorInput" multiple accept=".csv,.xlsx,.xls"/>
@@ -2799,40 +2522,38 @@ a { cursor: pointer; }
       </div>
     </div>
     <div class="mf-panel" id="matcherFilesPanel" style="display:none;">
-      <span class="mf-panel-label">Файлы:</span>
+      <div id="matcherJsonRow" style="display:none;margin-bottom:4px;">
+        <div class="mf-panel-section-label">База синонимов</div>
+        <label class="mf-json-row" id="matcherJsonToggleRow" title="Включить/отключить использование базы синонимов при матчинге">
+          <input type="checkbox" id="matcherJsonEnabled" class="mf-json-toggle" checked>
+          <span class="mf-json-label" id="matcherJsonLabel"><strong>JSON не загружен</strong></span>
+        </label>
+      </div>
+      <div class="mf-panel-section-label">Файлы прайсов</div>
       <div id="matcherFileChips" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
     </div>
     <div class="matcher-stats" id="matcherStats" style="display:none;">
       <div class="mstat active" data-mv="all"><div class="mstat-val" id="ms-all">0</div><div class="mstat-lbl">Все пары</div></div>
       <div class="mstat" data-mv="high"><div class="mstat-val" id="ms-high">0</div><div class="mstat-lbl">≥80% высокие</div></div>
       <div class="mstat" data-mv="mid"><div class="mstat-val" id="ms-mid">0</div><div class="mstat-lbl">52–79%</div></div>
-      <div class="mstat" data-mv="unpaired"><div class="mstat-val" id="ms-unpaired" style="color:#c0392b;">0</div><div class="mstat-lbl" style="color:#c0392b;">Без пары</div></div>
     </div>
     <div id="matcherSearchRow" style="display:none;margin:6px 0 4px;">
       <input class="search-input" id="matcherSearchInp" placeholder="Поиск по названию / штрихкоду..." style="width:100%;" disabled>
-    </div>
-    <div id="matcherUnpairedPanel" style="display:none;margin-bottom:8px;background:#fff8f8;border:1px solid #f5c6c6;border-radius:4px;padding:8px 12px;">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-        <span style="font-size:12px;font-weight:700;color:#721c24;">🔍 Режим: поиск пары</span>
-        <span id="unpairedTargetLbl" style="font-size:12px;color:#444;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></span>
-        <button class="btn btn-danger" style="font-size:11px;padding:2px 8px;" onclick="clearUnpairedTarget()">✕ Выйти</button>
-      </div>
-      <div style="font-size:11px;color:#888;margin-top:4px;">Используйте строку поиска выше, чтобы найти похожий товар, затем нажмите на него.</div>
     </div>
     <div id="matcherProgress" style="display:none;padding:8px 0;">
       <div style="font-size:11px;color:#555;margin-bottom:4px;" id="matcherProgressLbl">Анализ...</div>
       <div style="height:5px;background:#e8e8e8;border-radius:3px;"><div id="matcherProgressFill" style="height:100%;width:0%;background:#217346;border-radius:3px;transition:width .2s;"></div></div>
     </div>
-    <div class="table-wrapper" id="matcherTableWrap" style="display:none;margin-top:8px;max-height:calc(100vh - 290px);overflow-y:auto;">
+    <div class="table-wrapper" id="matcherTableWrap" style="display:none;margin-top:8px;">
       <table id="matcherTable">
         <thead><tr>
-          <th style="width:36px;">#</th>
-          <th style="width:52px;">%</th>
-          <th style="width:130px;">Источник</th>
+          <th style="width:32px;">#</th>
+          <th style="width:46px;">%</th>
+          <th style="width:110px;">Источник</th>
           <th>Наименование</th>
-          <th style="width:155px;">Штрихкод</th>
-          <th style="width:80px;">Тип</th>
-          <th style="width:46px;"></th>
+          <th style="width:135px;">Штрихкод</th>
+          <th style="width:60px;">Тип</th>
+          <th style="width:38px;"></th>
         </tr></thead>
         <tbody id="matcherTbody"></tbody>
       </table>
@@ -2945,17 +2666,6 @@ a { cursor: pointer; }
 </div>
 </div><!-- /pane-jsoneditor -->
 
-<!-- ═══ AI BRAND STUBS (hidden — JS references remain functional) ═══ -->
-<div style="display:none;" aria-hidden="true">
-  <textarea id="aiUserBrands"></textarea>
-  <div id="aiPromptBox"></div>
-  <button id="aiRefreshPromptBtn"></button>
-  <button id="aiCopyPromptBtn"></button>
-  <textarea id="aiJsonInput"></textarea>
-  <button id="aiImportBtn"></button>
-  <button id="aiClearInputBtn"></button>
-  <span id="aiImportStatus"></span>
-</div>
 
 <!-- ═══ TOAST ═══ -->
 <div id="toastRack"></div>
@@ -2970,9 +2680,9 @@ a { cursor: pointer; }
     </div>
     <div class="brand-edit-body">
       <input type="hidden" id="beEditKey">
-      <div class="brand-edit-field"><label>Канонический бренд *</label><input id="beCanon" placeholder="tchibo"></div>
-      <div class="brand-edit-field"><label>Синонимы (через запятую)</label><textarea id="beSyns" rows="3" placeholder="чибо, тибио, тчибо"></textarea></div>
-      <div class="brand-edit-field"><label style="color:#c0392b;">Антонимы (через запятую)</label><textarea id="beAnti" rows="3" placeholder="нескафе, якобс"></textarea></div>
+      <div class="brand-edit-field"><label for="beCanon">Канонический бренд *</label><input id="beCanon" placeholder="tchibo"></div>
+      <div class="brand-edit-field"><label for="beSyns">Синонимы (через запятую)</label><textarea id="beSyns" rows="3" placeholder="чибо, тибио, тчибо"></textarea></div>
+      <div class="brand-edit-field"><label for="beAnti" style="color:#c0392b;">Антонимы (через запятую)</label><textarea id="beAnti" rows="3" placeholder="нескафе, якобс"></textarea></div>
     </div>
     <div class="brand-edit-footer">
       <button class="btn" onclick="brandCloseEdit()">Отмена</button>
@@ -3013,9 +2723,9 @@ a { cursor: pointer; }
       <div style="background:#fffaed;border:1px solid #f0d060;border-radius:4px;padding:7px 12px;margin-bottom:12px;font-size:11px;color:#7d5a00;line-height:1.5;">⚠️ После добавления бренда нажмите <b>▶ Запустить матчинг</b> повторно.</div>
       <div id="mcbSuggestRow" style="display:none;margin-bottom:10px;background:#f0faf2;border:1px solid #b8d8c8;border-radius:4px;padding:7px 10px;font-size:11px;color:#155724;"><b>Предложения:</b> <span id="mcbSuggestTags" style="margin-left:4px;"></span></div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
-        <div><label style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.3px;display:block;margin-bottom:4px;">Канонический бренд *</label><input id="mcbCanon" type="text" placeholder="напр. nescafe" style="width:100%;height:28px;padding:0 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;font-family:inherit;box-sizing:border-box;"></div>
-        <div><label style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.3px;display:block;margin-bottom:4px;">Синонимы (через запятую)</label><input id="mcbSyns" type="text" placeholder="нескафе, nestle..." style="width:100%;height:28px;padding:0 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;font-family:inherit;box-sizing:border-box;"></div>
-        <div style="grid-column:1/-1;"><label style="font-size:10px;font-weight:700;color:#c0392b;text-transform:uppercase;letter-spacing:.3px;display:block;margin-bottom:4px;">Антонимы (через запятую)</label><input id="mcbAnti" type="text" placeholder="tchibo, jakobs..." style="width:100%;height:28px;padding:0 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;font-family:inherit;box-sizing:border-box;"></div>
+        <div><label style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.3px;display:block;margin-bottom:4px;" for="mcbCanon">Канонический бренд *</label><input id="mcbCanon" type="text" placeholder="напр. nescafe" style="width:100%;height:28px;padding:0 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;font-family:inherit;box-sizing:border-box;"></div>
+        <div><label style="font-size:10px;font-weight:700;color:#555;text-transform:uppercase;letter-spacing:.3px;display:block;margin-bottom:4px;" for="mcbSyns">Синонимы (через запятую)</label><input id="mcbSyns" type="text" placeholder="нескафе, nestle..." style="width:100%;height:28px;padding:0 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;font-family:inherit;box-sizing:border-box;"></div>
+        <div style="grid-column:1/-1;"><label style="font-size:10px;font-weight:700;color:#c0392b;text-transform:uppercase;letter-spacing:.3px;display:block;margin-bottom:4px;" for="mcbAnti">Антонимы (через запятую)</label><input id="mcbAnti" type="text" placeholder="tchibo, jakobs..." style="width:100%;height:28px;padding:0 8px;border:1px solid #ccc;border-radius:3px;font-size:12px;font-family:inherit;box-sizing:border-box;"></div>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <button id="mcbSaveBtn" class="btn btn-success">💾 Сохранить бренд</button>
@@ -3071,8 +2781,8 @@ a { cursor: pointer; }
       <button id="bcAddCloseX" class="modal-close-x">✕</button>
     </div>
     <div class="bc-modal-body">
-      <div class="bc-modal-field"><label>Главный штрихкод</label><input id="bcAddMainBC" readonly style="background:#f0f0f0;color:#555;cursor:default;"><span class="hint">Штрихкод из вашего прайса</span></div>
-      <div class="bc-modal-field"><label>Название товара</label><input id="bcAddName" placeholder="Введите или отредактируйте..."></div>
+      <div class="bc-modal-field"><label for="bcAddMainBC">Главный штрихкод</label><input id="bcAddMainBC" readonly style="background:#f0f0f0;color:#555;cursor:default;"><span class="hint">Штрихкод из вашего прайса</span></div>
+      <div class="bc-modal-field"><label for="bcAddName">Название товара</label><input id="bcAddName" placeholder="Введите или отредактируйте..."></div>
       <div class="bc-modal-suppliers"><div class="bc-modal-suppliers-title">Штрихкоды поставщиков (синонимы)</div><div id="bcAddSynList"></div></div>
     </div>
     <div class="bc-modal-footer">
@@ -3201,16 +2911,16 @@ a { cursor: pointer; }
     </div>
     <div class="modal-body">
       <div class="modal-field modal-field--green">
-        <label>Канонический бренд <span style="color:#c0392b;">*</span></label>
+        <label for="brNCanon">Канонический бренд <span style="color:#c0392b;">*</span></label>
         <input id="brNCanon" placeholder="например: tchibo" autocomplete="off">
         <span class="hint">Главное написание — ключ в словаре</span>
       </div>
       <div class="modal-field modal-field--blue">
-        <label>Синонимы (через запятую)</label>
+        <label for="brNSyns">Синонимы (через запятую)</label>
         <textarea id="brNSyns" rows="3" placeholder="чибо, тибио, tchibo coffee"></textarea>
       </div>
       <div class="modal-field modal-field--red">
-        <label>Антонимы (через запятую)</label>
+        <label for="brNAnti">Антонимы (через запятую)</label>
         <textarea id="brNAnti" rows="3" placeholder="нескафе, якобс, монарх"></textarea>
       </div>
       <span id="brandFormError" style="color:#c0392b;font-size:12px;display:none;"></span>
@@ -3230,11 +2940,11 @@ const BRAND_CONFIG_SAVED = {};
 
 <!-- ═══ PM APP LOGIC ═══ -->
 <script>
-    let barcodeAliasMap=new Map(),synonymsLoaded=false,_usingBuiltin=false;
+    let barcodeAliasMap=new Map(),synonymsLoaded=false;
     // По умолчанию синонимы не загружены
 
     function resetBarcodeAliases(){
-        barcodeAliasMap=new Map();synonymsLoaded=false;_usingBuiltin=false;
+        barcodeAliasMap=new Map();synonymsLoaded=false;
         const s=document.getElementById('synonymsStatus');
         if(s){s.className='upload-status upload-status--idle';s.textContent='Не загружены';}
     }
@@ -3281,7 +2991,6 @@ const BRAND_CONFIG_SAVED = {};
     let _searchDebounceTimer = null;
     let compactMatches = false;
     let searchQuery = '';
-    let barcodeSortOrder = 0;
     let showFileBarcodes = false; // UI: отображать ли колонки ШК по файлам
     let filterNewItems = false;   // Фильтр новинок: показывать только то, чего нет в моём прайсе
 
@@ -3295,13 +3004,10 @@ const BRAND_CONFIG_SAVED = {};
     const maxCoverageBtn = document.getElementById('maxCoverageBtn');
     const compactMatchesBtn     = document.getElementById('compactMatchesBtn');
     // Кнопки удалены из UI, но переменные нужны для null-guard в остальном коде
-    const toggleTransitBtn = document.getElementById('toggleTransitBtn'); // null — элемент удалён
-    const sortPayBtn       = document.getElementById('sortPayBtn');        // null — элемент удалён
+    // toggleTransitBtn removed from UI — kept via toggleTransitColumn() function
     const exportMyPriceBtn = document.getElementById('exportMyPriceBtn');
     const exportAllBtn = document.getElementById('exportAllBtn');
     const exportCurrentBtn = document.getElementById('exportCurrentBtn');
-    const downloadSynBtn=document.getElementById('downloadSynBtn');
-    const resetSynBtn=document.getElementById('resetSynBtn');
     const clearBtn=document.getElementById('clearBtn');
     const infoPanel = document.getElementById('infoPanel');
     const hiddenColumnsPanel = document.getElementById('hiddenColumnsPanel');
@@ -3334,8 +3040,6 @@ exportMyPriceBtn.addEventListener('click', async () => await generateExcel('mypr
 exportAllBtn.addEventListener('click', async () => await generateExcel('all'));
     exportCurrentBtn.addEventListener('click', async () => await generateExcel('current'));
 
-    downloadSynBtn && downloadSynBtn.addEventListener('click',downloadCurrentSynonyms);
-    resetSynBtn && resetSynBtn.addEventListener('click',()=>{resetBarcodeAliases();document.getElementById('synonymsInput').value='';if(allFilesData.length>0){processData();renderTable();updateUI();}});
     clearBtn.addEventListener('click', clearAll);
 
 // --- Deduplicate same-price duplicates inside one supplier file ---
@@ -3447,6 +3151,24 @@ function samePrice(a, b) {
             showToast('Ошибка загрузки: ' + error.message, 'err');
         }
     }
+
+    // Remove a supplier file by name and refresh everything
+    window.removeSupplierFile = function(fileName) {
+        const idx = competitorFilesData.findIndex(f => f.fileName === fileName);
+        if (idx === -1) return;
+        if (!confirm('Удалить файл поставщика «' + fileName + '» из мониторинга?')) return;
+        competitorFilesData.splice(idx, 1);
+        const n = competitorFilesData.length;
+        const _cSt = document.getElementById('competitorStatus');
+        if (_cSt) {
+            if (n === 0) { _cSt.className='upload-status upload-status--idle'; _cSt.textContent='Не загружены'; }
+            else { _cSt.className='upload-status upload-status--ok'; _cSt.textContent='✅ '+n+' файл'+(n===1?'':'а'+(n<5?'':'ов')); }
+        }
+        if (typeof _sfUpdateSuppliers==='function') _sfUpdateSuppliers(competitorFilesData.map(f=>({name:f.fileName,rows:f.data?f.data.length:null})));
+        if (competitorFilesData.length === 0 && !myPriceData) { clearAll && clearAll(); }
+        else processAllData();
+        showToast('Файл «' + fileName + '» удалён', 'ok');
+    };
     async function parseFile(file, fileName) {
         try {
             if (file.name.endsWith('.csv')) {
@@ -3887,7 +3609,6 @@ return { barcode: item.barcode, packQty, autoDivFactor,
         bigDiffBtn.classList.remove('active');
         showMyPriceBtn.classList.remove('active');
         maxCoverageBtn.classList.remove('active');
-        if (sortPayBtn) sortPayBtn.classList.remove('active');
     }
 
     function toggleSortMatches() {
@@ -3946,17 +3667,6 @@ return { barcode: item.barcode, packQty, autoDivFactor,
 
     }
 
-    function toggleBarcodeSort() {
-        if (barcodeSortOrder === 0) barcodeSortOrder = 1;
-        else if (barcodeSortOrder === 1) barcodeSortOrder = -1;
-        else barcodeSortOrder = 0;
-        renderTable();
-
-    }
-
-    // toggleFileBarcodesVisibility удалена (кнопка убрана из UI)
-
-    // ── Transit column toggle ────────────────────────────────────────────
     function toggleTransitColumn() {
         showTransitColumn = !showTransitColumn;
         const btn = document.getElementById('toggleTransitBtn');
@@ -3966,20 +3676,6 @@ return { barcode: item.barcode, packQty, autoDivFactor,
         renderTable();
         updateUI();
         showToast(showTransitColumn ? '«В пути» добавлена' : '«В пути» скрыта', 'ok');
-    }
-
-    // ── Custom columns ───────────────────────────────────────────────────
-    function addCustomColumn() {
-        const name = prompt('Название новой колонки:', '');
-        if (!name || !name.trim()) return;
-        const key = '__custom_' + (++_customColCounter) + '_' + Date.now();
-        customColumns.push({ key, displayName: name.trim() });
-        if (!customColData[key]) customColData[key] = {};
-        autoDetectColumns();
-        processData();
-        renderTable();
-        updateUI();
-        showToast('Колонка «' + name.trim() + '» добавлена', 'ok');
     }
 
     function deleteCustomColumn(colKey) {
@@ -4606,8 +4302,6 @@ return { barcode: item.barcode, packQty, autoDivFactor,
     function updateUI() {
         const hasData = groupedData.length > 0;
         const hasMyPrice = myPriceData !== null;
-
-        if (sortPayBtn) sortPayBtn.disabled=!hasData;
         exportAllBtn.disabled = !hasData;
         exportCurrentBtn.disabled = !hasData;
         exportMyPriceBtn.disabled = !hasMyPrice || !hasData;
@@ -4650,12 +4344,11 @@ return { barcode: item.barcode, packQty, autoDivFactor,
         showTransitColumn = false;
         customColumns = [];
         customColData = {};
-        if (toggleTransitBtn) toggleTransitBtn.classList.remove('active');
+        if (document.getElementById('toggleTransitBtn')) document.getElementById('toggleTransitBtn').classList.remove('active');
         _transitDisplayName = 'В пути';
         sortMode = 'default';
         compactMatches = false;
         searchQuery = '';
-        barcodeSortOrder = 0;
         showFileBarcodes = false;
         filterNewItems = false;
 
@@ -4678,7 +4371,6 @@ return { barcode: item.barcode, packQty, autoDivFactor,
         // Сбрасываем bcCountBadge и синоним-статус до 0 (rebuildBarcodeAliasFromJeDB не вызывался при clearAll)
         if (typeof rebuildBarcodeAliasFromJeDB === 'function') rebuildBarcodeAliasFromJeDB();
         searchInput.value = '';
-        if (sortPayBtn) sortPayBtn.classList.remove('active');
         sortMatchesBtn.classList.remove('active');
         showMyPriceBtn.classList.remove('active');
         compactMatchesBtn.classList.remove('active');
@@ -4714,7 +4406,7 @@ return { barcode: item.barcode, packQty, autoDivFactor,
         const _mTbody = document.getElementById('matcherTbody');
         if (_mTbody) _mTbody.innerHTML = '';
         const _mStats = document.getElementById('matcherStats');
-        if (_mStats) { _mStats.style.display = 'none'; ['ms-all','ms-high','ms-mid','ms-unpaired'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '0'; }); }
+        if (_mStats) { _mStats.style.display = 'none'; ['ms-all','ms-high','ms-mid'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = '0'; }); }
         const _mProg = document.getElementById('matcherProgress');
         if (_mProg) _mProg.style.display = 'none';
         const _mBtn = document.getElementById('matcherRunBtn');
@@ -4723,8 +4415,6 @@ return { barcode: item.barcode, packQty, autoDivFactor,
         if (_mSearch) _mSearch.value = '';
         document.querySelectorAll('.mstat[data-mv]').forEach(s => s.classList.toggle('active', s.dataset.mv === 'all'));
     }
-
-    function applySortByPayment(){const _m=allColumns.filter(c=>c.metaType&&c.metaType!=="custom");const _cust=allColumns.filter(c=>c.metaType==="custom");const _p=allColumns.filter(c=>!c.metaType&&c.fileName===MY_PRICE_FILE_NAME);const _s=allColumns.filter(c=>!c.metaType&&c.fileName!==MY_PRICE_FILE_NAME);_s.sort((a,b)=>{const o={"нал":0,"бн":1,"other":2};return(o[getColPayGroup(a)]??2)-(o[getColPayGroup(b)]??2);});allColumns=[..._m,..._p,..._s,..._cust];updateHiddenColumnsPanel();renderTable();if(sortPayBtn){sortPayBtn.classList.add("active");setTimeout(()=>sortPayBtn.classList.remove("active"),1200);}}
     async function downloadCurrentSynonyms(){
       // Export directly from jeDB — the single source of truth
       // Also include OBR columnSettings if available
@@ -4744,7 +4434,6 @@ return { barcode: item.barcode, packQty, autoDivFactor,
     window.toggleColumn = toggleColumn;
     window.copyBarcode = copyBarcode;
     window.copyBarcodeFromPrice = copyBarcodeFromPrice;
-    window.toggleBarcodeSort = toggleBarcodeSort;
     window.dividePrice = dividePrice;
     window.editColumnName = editColumnName;
     window.editCustomCell = editCustomCell;
@@ -5026,7 +4715,6 @@ let _queueDone  = 0;     // files already saved in current batch
 let pendingCsvContent = null;
 let pendingCsvFileName = null;
 let pendingSkippedRows = [];
-let lastSaveHandle = null;
 
 // ===== COMPLEX MODE STATE =====
 let complexModeEnabled = false;
@@ -5036,16 +4724,13 @@ let currentWs = null; // current worksheet (for merge detection)
 let subheaderGroups = [];
 
 // ===== DOM =====
-const uploadScreen   = document.getElementById("obrUploadScreen");
 const fileInput      = document.getElementById("obrFileInput");
-const fileInput2     = document.getElementById("obrFileInput2");
 const fileInputMyPrice = document.getElementById("obrFileInputMyPrice");
 const obrTableContainer = document.getElementById("obrTableContainer");
 const dataTable      = document.getElementById("obrDataTable");
 const downloadBtn    = document.getElementById("obrDownloadBtn");
 const resetBtn       = document.getElementById("obrResetBtn");
 const manageTemplatesBtn = document.getElementById("obrManageTemplatesBtn");
-const saveAppBtn     = document.getElementById("obrSaveAppBtn");
 const fileNameDisplay = document.getElementById("obrFileNameDisplay");
 const sheetSelector  = document.getElementById("obrSheetSelector");
 const sheetSelect    = document.getElementById("obrSheetSelect");
@@ -5087,12 +4772,6 @@ document.addEventListener("click", function(e) {
 });
 
 // ===== QUEUE =====
-function declFiles(n) {
-  if (n % 10 === 1 && n % 100 !== 11) return "файл";
-  if (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) return "файла";
-  return "файлов";
-}
-
 function renderQueuePanel() {
   const panel       = document.getElementById("obrQueuePanel");
   const queueList   = document.getElementById("obrQueueList");
@@ -5168,7 +4847,6 @@ function loadFileObject(file) {
         sheetSelector.style.display = "none";
       }
       loadSheet(0);
-      if (uploadScreen) uploadScreen.style.display = "none";
       renderQueuePanel();
     } catch(err) {
       alert(err && err.message ? err.message : String(err));
@@ -5220,7 +4898,6 @@ function obrClearTable() {
   if (fileNameEl) fileNameEl.textContent = "";
   if (fileInput)       fileInput.value       = "";
   if (fileInputMyPrice) fileInputMyPrice.value = "";
-  if (typeof fileInput2 !== 'undefined' && fileInput2) fileInput2.value = "";
 
   // Show cleared state (navigated away)
   const clearedHint = document.getElementById("obrClearedHint");
@@ -5279,7 +4956,6 @@ if (obrJsonUploadInput) obrJsonUploadInput.addEventListener("change", function(e
   e.target.value = "";
 });
 
-if (fileInput2) fileInput2.addEventListener("change", handleFileUpload);
 
 // Cleared-hint file inputs
 const obrClearedFileInput = document.getElementById("obrClearedFileInput");
@@ -5662,33 +5338,6 @@ function buildCsvAndSkipped() {
   return { ok: true, csvContent: csv, skipped };
 }
 
-// ===== SAVE =====
-function _pickerTypes(fn) {
-  const n = fn.toLowerCase();
-  if (n.endsWith(".html") || n.endsWith(".htm")) return [{ description: "HTML-файл", accept: { "text/html": [".html"] } }];
-  if (n.endsWith(".csv")) return [{ description: "CSV-файл", accept: { "text/csv": [".csv"] } }];
-  return [{ description: "Текстовый файл", accept: { "text/plain": [".txt"] } }];
-}
-async function saveTextFile(filename, text, mime) {
-  if ("showSaveFilePicker" in window) {
-    try {
-      const handle = await window.showSaveFilePicker({ suggestedName: filename, types: _pickerTypes(filename), startIn: lastSaveHandle || "desktop" });
-      lastSaveHandle = handle;
-      const w = await handle.createWritable();
-      await w.write(new Blob([text], { type: mime || "text/plain;charset=utf-8" }));
-      await w.close();
-      return true;
-    } catch { return false; }
-  }
-  const blob = new Blob([text], { type: mime || "text/plain;charset=utf-8" });
-  const a = document.createElement("a");
-  const url = URL.createObjectURL(blob);
-  a.href = url; a.download = filename;
-  document.body.appendChild(a); a.click();
-  document.body.removeChild(a); URL.revokeObjectURL(url);
-  return true;
-}
-
 // ===== SKIPPED MODAL =====
 function openSkippedModal(skipped, fn) {
   pendingSkippedRows = skipped.slice();
@@ -5814,50 +5463,53 @@ function obrShowNextStep(savedType) {
   const sub   = document.getElementById('obrNextStepSub');
   const btns  = document.getElementById('obrNextStepBtns');
 
-  // Title/subtitle by type
+  // Detect what's already loaded
+  const jsonAlreadyLoaded = !!_columnSettingsFromFile
+    || (typeof jeDB !== 'undefined' && Object.keys(jeDB).length > 0)
+    || (document.getElementById('sfJsonName') && document.getElementById('sfJsonName').textContent !== 'JSON не загружен');
+  const myPriceAlreadyLoaded = !!(window._pmApp && window._pmApp.myPriceData);
+  const suppliersAlreadyLoaded = !!(window._pmApp && window._pmApp.competitorFilesData && window._pmApp.competitorFilesData.length > 0);
+
   if (savedType === 'json') {
     title.textContent = '✅ JSON загружен!';
-    sub.textContent = 'База синонимов и настройки применены. Загрузите файлы или перейдите в мониторинг.';
+    sub.textContent = 'Настройки столбцов и синонимы применены. Теперь откройте прайс.';
   } else {
-    title.textContent = '✅ Файл успешно сохранён!';
-    sub.textContent   = 'Что делаем дальше?';
+    title.textContent = '✅ Файл сохранён!';
+    sub.textContent = 'Что делаем дальше?';
   }
 
   const rows = [];
-  if (savedType === 'json') {
-    rows.push({ cls:'btn-supplier', icon:'📦', label:'Загрузить прайс поставщика', hint:'Откройте файлы поставщиков для подготовки',
-      action:()=>{ obrCloseNextStep(); obrSetType('supplier'); fileInput.click(); } });
-    rows.push({ cls:'btn-myprice', icon:'🏷️', label:'Загрузить мой прайс', hint:'Откройте свой прайс-лист для подготовки',
-      action:()=>{ obrCloseNextStep(); obrSetType('myprice'); if(fileInputMyPrice)fileInputMyPrice.click(); } });
-    rows.push({ cls:'btn-monitor', icon:'📊', label:'Перейти к мониторингу', hint:'Открыть таблицу мониторинга цен',
-      action:()=>{ obrCloseNextStep(); switchMainPane('monitor'); } });
-  } else if (savedType === 'supplier') {
+
+  // Offer JSON only if not yet loaded
+  if (!jsonAlreadyLoaded && savedType !== 'json') {
+    rows.push({
+      cls: 'btn-json', icon: '📋',
+      label: 'Загрузить JSON',
+      hint: 'Применит настройки столбцов и базу синонимов',
+      action: () => { obrCloseNextStep(); setTimeout(() => { const j = document.getElementById('obrJsonUploadInput'); if (j) j.click(); }, 80); }
+    });
+  }
+
+  // Supplier — always offered (multiple files), label changes based on loaded state
+  rows.push({
+    cls: 'btn-supplier', icon: '📦',
+    label: suppliersAlreadyLoaded ? 'Ещё один прайс поставщика' : 'Загрузить прайс поставщика',
+    hint: suppliersAlreadyLoaded ? 'Добавить ещё один файл поставщика' : 'Откройте файл поставщика для подготовки столбцов',
+    action: () => { obrCloseNextStep(); obrSetType('supplier'); fileInput.click(); }
+  });
+
+  // My price — only if not yet loaded
+  if (!myPriceAlreadyLoaded) {
     rows.push({
       cls: 'btn-myprice', icon: '🏷️',
       label: 'Загрузить мой прайс',
       hint: 'Откройте свой прайс-лист для подготовки',
       action: () => { obrCloseNextStep(); obrSetType('myprice'); if (fileInputMyPrice) fileInputMyPrice.click(); }
     });
-  } else {
-    rows.push({
-      cls: 'btn-supplier', icon: '📦',
-      label: 'Загрузить прайс поставщика',
-      hint: 'Откройте один или несколько файлов поставщиков',
-      action: () => { obrCloseNextStep(); obrSetType('supplier'); fileInput.click(); }
-    });
   }
-  if (savedType !== 'json') rows.push({
-    cls: 'btn-json', icon: '📂',
-    label: 'Загрузить JSON',
-    hint: 'Восстановить базу синонимов из сохранённого файла',
-    action: () => {
-      obrCloseNextStep();
-      // Trigger JSON input on upload screen (show screen first if hidden)
-      // upload screen removed
-      setTimeout(() => { const j = document.getElementById('obrJsonUploadInput'); if (j) j.click(); }, 80);
-    }
-  });
-  if (savedType !== 'json') rows.push({
+
+  // Go to monitor — always last
+  rows.push({
     cls: 'btn-monitor', icon: '📊',
     label: 'Перейти к мониторингу',
     hint: 'Открыть таблицу мониторинга цен',
@@ -5917,7 +5569,7 @@ function renderSynPanel(panel, tplName) {
   panel.appendChild(chips);
   const addRow = document.createElement("div"); addRow.className = "syn-add-row";
   const addInp = document.createElement("input"); addInp.className = "syn-new-input"; addInp.type = "text"; addInp.placeholder = "Новый синоним…";
-  const addBtn = document.createElement("button"); addBtn.className = "btn btn-small btn-green"; addBtn.textContent = "+ Добавить";
+  const addBtn = document.createElement("button"); addBtn.className = "btn btn-small btn-success"; addBtn.textContent = "+ Добавить";
   addBtn.addEventListener("click", () => {
     const v = addInp.value.trim(); if (!v) return;
     if (!columnSynonyms[tplName]) columnSynonyms[tplName] = [];
@@ -6450,26 +6102,6 @@ complexResetBtn.addEventListener('click', () => {
 });
 
 
-function buildExportHtml() {
-  persistAll();
-  const clone = document.documentElement.cloneNode(true);
-  const t = clone.querySelector("#dataTable"); if (t) t.innerHTML = "";
-  const us = clone.querySelector("#uploadScreen"); if (us) us.style.display = "flex";
-  const tc = clone.querySelector("#tableContainer"); if (tc) tc.style.display = "none";
-  const db = clone.querySelector("#downloadBtn"); if (db) db.disabled = true;
-  const lm = clone.querySelector("#loadMoreContainer"); if (lm) lm.style.display = "none";
-  const qp = clone.querySelector("#queuePanel"); if (qp) qp.style.display = "none";
-  const qs = clone.querySelector("#queueStatus"); if (qs) qs.style.display = "none";  ["totalColumns","selectedColumns","totalRows","remainingRows"].forEach(id => { const el = clone.querySelector("#"+id); if (el) el.textContent = "0"; });
-  clone.querySelectorAll(".dropdown.show").forEach(d => d.classList.remove("show"));
-  [clone.querySelector("#templatesModal"), clone.querySelector("#skippedModal")].forEach(m => { if (m) m.style.display = "none"; });
-  return "<!DOCTYPE html>\n" + clone.outerHTML;
-}
-
-if(saveAppBtn) saveAppBtn.addEventListener("click", async () => {
-  await saveTextFile("index.html", buildExportHtml(), "text/html;charset=utf-8");
-});
-
-
 // OBR file input handlers are already attached in the OBR script above
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -6698,7 +6330,7 @@ function trigrams(s){const st=new Set(),p='#'+s+'#';for(let i=0;i<p.length-2;i++
 function triSim(a,b){if(!a||!b)return 0;const ta=trigrams(a),tb=trigrams(b);let n=0;for(const g of ta)if(tb.has(g))n++;return n*2/(ta.size+tb.size);}
 function lcsLen(a,b){const A=a.split(' ').slice(0,80),B=b.split(' ').slice(0,80);let prev=new Uint8Array(B.length+1),curr=new Uint8Array(B.length+1);for(let i=0;i<A.length;i++){for(let j=0;j<B.length;j++)curr[j+1]=A[i]===B[j]?prev[j]+1:Math.max(curr[j],prev[j+1]);[prev,curr]=[curr,prev];curr.fill(0);}return prev[B.length];}
 function lcsSim(a,b){if(!a||!b)return(a===b)?1:0;const wa=Math.min(a.split(' ').length,80),wb=Math.min(b.split(' ').length,80);return 2*lcsLen(a,b)/(wa+wb);}
-function extractNums(s){return(s.match(/\\d+(?:[.,]\\d+)?/g)||[]).map(n=>parseFloat(n.replace(',','.')));}
+
 // extractWeightNums: извлекает ТОЛЬКО числа при единицах веса/объёма (г, мл, кг, л, мг).
 // Числа вроде "30шт" или "24бл" — логистика, не идентификатор товара — сюда НЕ попадают.
 // Это устраняет ложный штраф 0.82 при сравнении "30шт/20бл" vs "30шт/24бл" одного товара.
@@ -6939,12 +6571,24 @@ function matcherFileChipsRender() {
   const wrap  = document.getElementById('matcherFileChips');
   if (!panel || !wrap) return;
 
-  if (typeof allFilesData === 'undefined' || !allFilesData.length) {
+  const hasFiles = typeof allFilesData !== 'undefined' && allFilesData.length > 0;
+  const hasJson = typeof jeDB !== 'undefined' && Object.keys(jeDB).length > 0;
+
+  if (!hasFiles && !hasJson) {
     panel.style.display = 'none';
     return;
   }
 
   panel.style.display = 'flex';
+
+  // Update JSON row
+  if (typeof window._matcherUpdateJsonInfo === 'function') window._matcherUpdateJsonInfo();
+
+  if (!hasFiles) {
+    wrap.innerHTML = '';
+    return;
+  }
+
   wrap.innerHTML = allFilesData.map(f => {
     const off = _matcherDisabledFiles.has(f.fileName);
     const label = f.fileName.length > 35 ? f.fileName.slice(0, 33) + '…' : f.fileName;
@@ -6982,7 +6626,6 @@ document.addEventListener('click', function(e) {
   matcherToggleFile(decodeURIComponent(chip.dataset.mfName));
 });
 
-let _matchUnpairedTarget = null; // выбранный товар без пары для поиска
 
 // Apply buffered matcher result when tab becomes visible again
 document.addEventListener('visibilitychange', function() {
@@ -7005,6 +6648,9 @@ document.addEventListener('visibilitychange', function() {
 });
 
 function getMatcherDB() {
+  // Check if JSON is disabled via the matcher toggle
+  const chk = document.getElementById('matcherJsonEnabled');
+  if (chk && !chk.checked) return {};
   // jeDB is the single source of truth — barcodeAliasMap is derived from it
   return jeDB;
 }
@@ -7085,157 +6731,31 @@ function updateMatcherStats() {
   document.getElementById('ms-all').textContent   = active.length;
   document.getElementById('ms-high').textContent  = active.filter(p => p.sim >= 80).length;
   document.getElementById('ms-mid').textContent   = active.filter(p => p.sim >= 52 && p.sim < 80).length;
-  // Count unpaired items
-  const pairedBCs = new Set();
-  _matchActivePairs.forEach(p => { pairedBCs.add(p.bc1); pairedBCs.add(p.bc2); });
-  _matchKnownPairs.forEach(p => { pairedBCs.add(p.bc1); pairedBCs.add(p.bc2); });
-  const unpairedCount = _matchAllItems.filter(it => !pairedBCs.has(it.bc)).length;
-  document.getElementById('ms-unpaired').textContent = unpairedCount;
-  const badge = document.getElementById('matcherBadge');
+    const badge = document.getElementById('matcherBadge');
   if (active.length > 0) { badge.textContent = active.length + ' пар'; badge.style.display = ''; }
   else badge.style.display = 'none';
 }
 
 function setMatchView(v) {
   _matchCurrentView = v;
-  // Reset unpaired panel and target when switching to non-pairsearch views
-  if (v !== 'pairsearch') {
-    _matchUnpairedTarget = null;
-    const panel = document.getElementById('matcherUnpairedPanel');
-    if (panel && v !== 'unpaired') panel.style.display = 'none';
-    if (v !== 'unpaired') {
-      document.getElementById('matcherSearchInp').placeholder = '🔍 Поиск по названию / штрихкоду...';
-    }
-  }
   document.querySelectorAll('.mstat').forEach(s => s.classList.toggle('active', s.dataset.mv === v));
   renderMatcherTable();
 }
 
 function getMatchViewList() {
-  if (_matchCurrentView === 'high')     return _matchActivePairs.filter(p => p.sim >= 80);
-  if (_matchCurrentView === 'mid')      return _matchActivePairs.filter(p => p.sim >= 52 && p.sim < 80);
-  if (_matchCurrentView === 'unpaired') return []; // handled separately in renderMatcherTable
+  if (_matchCurrentView === 'high') return _matchActivePairs.filter(p => p.sim >= 80);
+  if (_matchCurrentView === 'mid')  return _matchActivePairs.filter(p => p.sim >= 52 && p.sim < 80);
   return _matchActivePairs;
 }
 
-function getUnpairedItems(q) {
-  const pairedBCs = new Set();
-  _matchActivePairs.forEach(p => { pairedBCs.add(p.bc1); pairedBCs.add(p.bc2); });
-  _matchKnownPairs.forEach(p => { pairedBCs.add(p.bc1); pairedBCs.add(p.bc2); });
-  let items = _matchAllItems.filter(it => !pairedBCs.has(it.bc));
-  if (q) {
-    items = items.filter(it =>
-      (it.name||'').toLowerCase().includes(q) ||
-      (it.bc||'').includes(q) ||
-      (it.file||'').toLowerCase().includes(q)
-    );
-  }
-  return items;
-}
-
-function clearUnpairedTarget() {
-  _matchUnpairedTarget = null;
-  document.getElementById('matcherUnpairedPanel').style.display = 'none';
-  document.getElementById('matcherSearchInp').placeholder = '🔍 Поиск по названию / штрихкоду...';
-  document.getElementById('matcherSearchInp').value = '';
-  setMatchView('unpaired');
-}
-
-function selectUnpairedTarget(item) {
-  _matchUnpairedTarget = item;
-  const panel = document.getElementById('matcherUnpairedPanel');
-  panel.style.display = '';
-  document.getElementById('unpairedTargetLbl').textContent =
-    `Ищем пару для: "${item.name}" (ШК: ${item.bc}) [${item.file}]`;
-  document.getElementById('matcherSearchInp').placeholder = '🔍 Найдите похожий товар из другого файла...';
-  document.getElementById('matcherSearchInp').value = '';
-  document.getElementById('matcherSearchInp').focus();
-  // Switch to search-all-items mode
-  _matchCurrentView = 'pairsearch';
-  renderMatcherTable();
-}
-window.clearUnpairedTarget = clearUnpairedTarget;
-window.selectUnpairedTarget = selectUnpairedTarget;
-
-// _matchPairMap: rowIndex (in rendered list) → pair object
-// We use a Map to avoid any index confusion between filtered/unfiltered arrays
-let _matchRenderedPairs = []; // flat array of pairs currently rendered, in order
+let _matchRenderedPairs = [];
 
 function renderMatcherTable() {
   const q = (document.getElementById('matcherSearchInp').value || '').toLowerCase().trim();
   const wrap = document.getElementById('matcherTableWrap');
   const empty = document.getElementById('matcherEmpty');
 
-  // ── Unpaired items view ──────────────────────────────────────────
-  if (_matchCurrentView === 'unpaired') {
-    document.getElementById('matcherUnpairedPanel').style.display = 'none';
-    _matchUnpairedTarget = null;
-    const items = getUnpairedItems(q);
-    if (!items.length) {
-      wrap.style.display = 'none'; empty.style.display = '';
-      empty.querySelector('h3').textContent = q ? 'Ничего не найдено' : '🎉 Все товары в парах!';
-      empty.querySelector('p').textContent = q ? 'Попробуйте изменить поисковый запрос' : 'Алгоритм нашёл пары для всех товаров.';
-      return;
-    }
-    wrap.style.display = ''; empty.style.display = 'none';
-    let html = '';
-    items.forEach((it, i) => {
-      const inDB = typeof jeDB !== 'undefined' && jeDB[it.bc] !== undefined;
-      html += `<tr class="mp-a" style="cursor:pointer;" title="Нажмите «Найти пару», чтобы подобрать вручную">
-        <td style="text-align:center;color:#999;font-size:11px;vertical-align:middle;width:36px;">${i+1}</td>
-        <td colspan="2" style="vertical-align:middle;"><span class="src-lbl">${esc(it.file)}</span>${esc(it.name)}</td>
-        <td style="font-family:monospace;font-size:11px;vertical-align:middle;">${esc(it.bc)}</td>
-        <td style="vertical-align:middle;width:80px;">${inDB ? '<span class="m-tag m-tag-known">в базе</span>' : '<span class="m-tag" style="background:#fce8e6;color:#721c24;border-color:#f5a9a2;">без пары</span>'}</td>
-        <td style="vertical-align:middle;width:100px;">
-          <button class="m-ibtn btn-find-pair" data-upidx="${i}" title="Найти пару для этого товара через поиск" style="font-size:11px;padding:2px 8px;color:#155724;border-color:#217346;">🔍 Найти пару</button>
-        </td>
-      </tr>`;
-    });
-    document.getElementById('matcherTbody').innerHTML = html;
-    // Store for click handler
-    wrap._unpairedItems = items;
-    return;
-  }
-
-  // ── Pair-search mode (searching candidates for unmatched target) ──
-  if (_matchCurrentView === 'pairsearch') {
-    if (!_matchUnpairedTarget) { setMatchView('unpaired'); return; }
-    const tgt = _matchUnpairedTarget;
-    // Show all items from all files (excluding same file as target) filtered by q
-    let candidates = _matchAllItems.filter(it =>
-      it.bc !== tgt.bc && (it.file !== tgt.file)
-    );
-    if (q) {
-      candidates = candidates.filter(it =>
-        (it.name||'').toLowerCase().includes(q) ||
-        (it.bc||'').includes(q) ||
-        (it.file||'').toLowerCase().includes(q)
-      );
-    }
-    if (!candidates.length) {
-      wrap.style.display = 'none'; empty.style.display = '';
-      empty.querySelector('h3').textContent = q ? 'Ничего не найдено' : 'Нет кандидатов';
-      empty.querySelector('p').textContent = q ? 'Попробуйте изменить поисковый запрос' : 'Нет товаров из других файлов';
-      return;
-    }
-    wrap.style.display = ''; empty.style.display = 'none';
-    let html = '';
-    candidates.slice(0, 200).forEach((it, i) => {
-      html += `<tr class="mp-a" style="cursor:pointer;" data-psidx="${i}" title="Нажмите, чтобы создать пару с выбранным товаром">
-        <td style="text-align:center;color:#999;font-size:11px;">${i+1}</td>
-        <td colspan="2"><span class="src-lbl">${esc(it.file)}</span>${esc(it.name)}</td>
-        <td style="font-family:monospace;font-size:11px;">${esc(it.bc)}</td>
-        <td colspan="2" style="text-align:center;">
-          <button class="m-ibtn" data-psidx="${i}" title="Создать пару" style="font-size:12px;padding:2px 10px;background:#eaf4ee;border-color:#217346;color:#155724;">➕ Создать пару</button>
-        </td>
-      </tr>`;
-    });
-    document.getElementById('matcherTbody').innerHTML = html;
-    wrap._pseCandidates = candidates;
-    return;
-  }
-
-  // ── Normal pair list view ────────────────────────────────────────
+    // ── Normal pair list view ────────────────────────────────────────
   let list = getMatchViewList().slice();
   if (_matchHideKnown && (_matchCurrentView === 'all' || _matchCurrentView === 'high' || _matchCurrentView === 'mid')) {
     list = list.filter(r => !(r.aInDB || r.bInDB));
@@ -7287,19 +6807,19 @@ function renderMatcherTable() {
       const rowAttr = ` data-mrow="${i}" data-mview="${view}" style="cursor:pointer"`;
       let tag, btnHtml;
       tag = r.aInDB && r.bInDB && r.aKey !== r.bKey
-        ? '<span class="m-tag m-tag-mrg">объединить</span>'
+        ? '<span class="m-tag m-tag-mrg" title="Объединить группы">🔀</span>'
         : r.aInDB || r.bInDB
           ? '<span class="m-tag m-tag-syn">синоним</span>'
           : '<span class="m-tag m-tag-new">новое</span>';
       btnHtml = `<button class="m-ibtn" data-openm="${i}" data-mview="${view}" title="Добавить в базу штрихкодов">+</button>`;
       html += `<tr class="mp-a"${rowAttr}>
-        <td rowspan="2" style="text-align:center;color:#999;font-size:11px;vertical-align:middle;width:36px;">${i+1}</td>
-        <td rowspan="2" class="${cls}" style="text-align:center;vertical-align:middle;width:52px;">${sc}%</td>
+        <td rowspan="2" style="text-align:center;color:#999;font-size:11px;vertical-align:middle;width:32px;">${i+1}</td>
+        <td rowspan="2" class="${cls}" style="text-align:center;vertical-align:middle;width:46px;">${sc}%</td>
         <td><span class="src-lbl">${esc(r.file1)}</span></td>
         <td>${esc(r.name1)}</td>
         <td style="font-family:monospace;font-size:11px;">${esc(r.bc1)}</td>
-        <td rowspan="2" style="text-align:center;vertical-align:middle;width:110px;">${tag}</td>
-        <td rowspan="2" style="vertical-align:middle;text-align:center;width:46px;">${btnHtml}</td>
+        <td rowspan="2" style="text-align:center;vertical-align:middle;width:60px;">${tag}</td>
+        <td rowspan="2" style="vertical-align:middle;text-align:center;width:38px;">${btnHtml}</td>
       </tr><tr class="mp-b"${rowAttr}>
         <td><span class="src-lbl">${esc(r.file2)}</span></td>
         <td>${esc(r.name2)}</td>
@@ -7331,47 +6851,7 @@ document.getElementById('matcherTbody').addEventListener('click', function(e) {
   const openBtn = e.target.closest('[data-openm]');
   if (openBtn) {
     e.stopPropagation();
-    const idx = +openBtn.dataset.openm;
-    openMatchModal(idx, openBtn.dataset.mview);
-    return;
-  }
-  // Unpaired mode: "Find pair" button
-  const fpBtn = e.target.closest('.btn-find-pair');
-  if (fpBtn) {
-    e.stopPropagation();
-    const wrap = document.getElementById('matcherTableWrap');
-    const items = wrap._unpairedItems || [];
-    const it = items[+fpBtn.dataset.upidx];
-    if (it) selectUnpairedTarget(it);
-    return;
-  }
-  // Pairsearch mode: row or button click
-  const psBtn = e.target.closest('[data-psidx]');
-  if (psBtn && _matchCurrentView === 'pairsearch' && _matchUnpairedTarget) {
-    e.stopPropagation();
-    const wrap = document.getElementById('matcherTableWrap');
-    const candidates = wrap._pseCandidates || [];
-    const cand = candidates[+psBtn.dataset.psidx];
-    if (!cand) return;
-    const tgt = _matchUnpairedTarget;
-    // Create a synthetic pair and open modal
-    const synPair = {
-      bc1: tgt.bc, name1: tgt.name, file1: tgt.file,
-      bc2: cand.bc, name2: cand.name, file2: cand.file,
-      sim: 0, aInDB: false, bInDB: false, aKey: tgt.bc, bKey: cand.bc
-    };
-    // Refresh DB status
-    const bc2key = new Map();
-    for (const [key, val] of Object.entries(jeDB)) {
-      bc2key.set(key, key);
-      if (Array.isArray(val)) val.slice(1).forEach(s => { s = String(s).trim(); if (s) bc2key.set(s, key); });
-    }
-    synPair.aInDB = bc2key.has(synPair.bc1); synPair.aKey = bc2key.get(synPair.bc1) || synPair.bc1;
-    synPair.bInDB = bc2key.has(synPair.bc2); synPair.bKey = bc2key.get(synPair.bc2) || synPair.bc2;
-    // Push to activePairs and open modal
-    _matchActivePairs.push(synPair);
-    _matchRenderedPairs = [synPair];
-    openMatchModal(0, 'pairsearch');
+    openMatchModal(+openBtn.dataset.openm, openBtn.dataset.mview);
     return;
   }
   const row = e.target.closest('tr[data-mrow]');
@@ -7635,21 +7115,10 @@ function confirmMatchAction() {
   const srcIdx = _matchActivePairs.indexOf(pair);
   if (srcIdx !== -1) _matchActivePairs.splice(srcIdx, 1);
 
-  // If we were in pairsearch mode, go back to unpaired view and clear target
-  const wasInPairsearch = (view === 'pairsearch');
-
   updateMatcherStats();
   clearTimeout(rebuildBarcodeAliasFromJeDB._t);
   rebuildBarcodeAliasFromJeDB._t = setTimeout(function() { if (typeof allFilesData !== 'undefined' && allFilesData.length > 0) { processData(); renderTable(true); updateUI(); } }, 120);
   closeMatchModal();
-  if (wasInPairsearch) {
-    _matchUnpairedTarget = null;
-    document.getElementById('matcherUnpairedPanel').style.display = 'none';
-    document.getElementById('matcherSearchInp').placeholder = '🔍 Поиск по названию / штрихкоду...';
-    document.getElementById('matcherSearchInp').value = '';
-    _matchCurrentView = 'unpaired';
-    document.querySelectorAll('.mstat').forEach(s => s.classList.toggle('active', s.dataset.mv === 'unpaired'));
-  }
   renderMatcherTable();
   showToast('Добавлено в базу синонимов', 'ok');
 }
@@ -7724,6 +7193,7 @@ function jeDBNotifyChange(bump) {
   jeUpdateStatus();
   rebuildBarcodeAliasFromJeDB(true);
   updateMatchPairTags();
+  if (typeof window._matcherUpdateJsonInfo === 'function') window._matcherUpdateJsonInfo();
 }
 function jeUpdateStatus() {
   const n = Object.keys(jeDB).length;
@@ -8409,118 +7879,6 @@ document.getElementById('brandClearAllBtn').addEventListener('click', function (
 
 
 // ════════════════════════════════════════════════════════════════════════════
-// AI GENERATOR — prompt builder + JSON parser
-// ════════════════════════════════════════════════════════════════════════════
-function buildAiPrompt(extraBrands) {
-  const brandList = extraBrands
-    ? `\n\nОбязательно включи эти бренды из моего ассортимента (в дополнение к базовому списку):\n${extraBrands}`
-    : '';
-
-  return `Ты — эксперт по FMCG-рынку России. Составь словарь вариаций названий брендов для системы сопоставления товаров в прайс-листах.
-
-ЗАДАЧА: для каждого бренда собери ВСЕ написания, под которыми он встречается в российских прайсах поставщиков — латиница, кириллица, транслит, ребрендинг, опечатки, сокращения.
-
-ФОРМАТ ОТВЕТА — только JSON-массив, без markdown, без пояснений:
-[
-  {
-    "canonical": "nescafe",
-    "synonyms": ["nescafé", "нескафе", "нэскафе", "несkафе"],
-    "antonyms": ["tchibo", "jardin", "ambassador"]
-  }
-]
-
-ПРАВИЛА — строго соблюдай:
-1. "canonical" — одно эталонное написание строчными буквами (латиница для иностранных брендов, кириллица для отечественных)
-2. "synonyms" — ТОЛЬКО вариации названия самого бренда:
-   ✓ кириллизация: Jacobs → якобс, Tide → тайд, Dove → дав
-   ✓ официальный ребрендинг: старое и новое название одной компании
-   ✓ типичные опечатки из прайсов: пропущенные буквы, замена e→э, c→с (кириллица вместо латиницы)
-   ✓ транслитерация и её вариации
-   ✗ НЕ включай вкусы, линейки, размеры: Classic, Gold, 3в1, 200г, Нежный, Сливочный и т.п.
-   ✗ НЕ включай наименования продуктов или категорий
-   ✗ НЕ включай названия конкурентов
-3. "antonyms" — canonical-имена прямых конкурентов в той же категории, которые НЕ должны объединяться при матчинге
-4. Покрой не менее 40 брендов из категорий: кофе, чай, шоколад/кондитерка, бытхим, гигиена, молочка, снеки, напитки, детское питание${brandList}
-
-Верни ТОЛЬКО JSON-массив. Никакого текста до или после.`;
-}
-
-function aiRefreshPrompt() {
-  const extra = (document.getElementById('aiUserBrands').value || '').trim();
-  const prompt = buildAiPrompt(extra || null);
-  const box = document.getElementById('aiPromptBox');
-  if (box) box.textContent = prompt;
-}
-
-document.getElementById('aiRefreshPromptBtn').addEventListener('click', aiRefreshPrompt);
-
-document.getElementById('aiCopyPromptBtn').addEventListener('click', function () {
-  const text = document.getElementById('aiPromptBox').textContent;
-  navigator.clipboard.writeText(text).then(
-    () => showToast('Промпт скопирован в буфер обмена', 'ok'),
-    () => {
-      // Fallback
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      document.body.appendChild(ta); ta.select();
-      document.execCommand('copy'); ta.remove();
-      showToast('Промпт скопирован', 'ok');
-    }
-  );
-});
-
-document.getElementById('aiImportBtn').addEventListener('click', function () {
-  const raw = (document.getElementById('aiJsonInput').value || '').trim();
-  const status = document.getElementById('aiImportStatus');
-  status.textContent = '';
-  if (!raw) { status.textContent = '⚠️ Вставьте JSON от нейросети'; return; }
-
-  let parsed;
-  try {
-    // Strip possible markdown fences
-    const clean = raw.replace(/^```[\w]*\n?/, '').replace(/\n?```$/, '').trim();
-    parsed = JSON.parse(clean);
-  } catch(e) {
-    status.textContent = '❌ Ошибка парсинга JSON: ' + e.message;
-    showToast('Неверный JSON', 'warn');
-    return;
-  }
-
-  if (!Array.isArray(parsed)) {
-    status.textContent = '❌ Ожидается JSON-массив';
-    return;
-  }
-
-  let added = 0, skipped = 0;
-  for (const item of parsed) {
-    const canon = brandNormKey(item.canonical || item.canon || item.name || item.brand || '');
-    if (!canon) { skipped++; continue; }
-    const syns = (item.synonyms || item.aliases || []).map(s => String(s).trim().toLowerCase()).filter(Boolean);
-    const anti = (item.antonyms || item.competitors || item.excludes || []).map(s => String(s).trim().toLowerCase()).filter(Boolean);
-    if (_brandDB[canon]) {
-      const ex = _brandDB[canon];
-      _brandDB[canon] = {
-        synonyms: [...new Set([...(ex.synonyms||[]), ...syns])],
-        antonyms: [...new Set([...(ex.antonyms||[]), ...anti])]
-      };
-    } else {
-      _brandDB[canon] = { synonyms: syns, antonyms: anti };
-    }
-    added++;
-  }
-  brandRender(); brandMarkUnsaved();
-  status.textContent = `✅ Добавлено/обновлено: ${added}` + (skipped ? `, пропущено: ${skipped}` : '');
-  showToast(`Импорт из нейросети: ${added} брендов`, 'ok');
-});
-
-document.getElementById('aiClearInputBtn').addEventListener('click', function () {
-  document.getElementById('aiJsonInput').value = '';
-  document.getElementById('aiImportStatus').textContent = '';
-});
-
-document.getElementById('aiUserBrands').addEventListener('input', aiRefreshPrompt);
-
-// ════════════════════════════════════════════════════════════════════════════
 // BRAND ADD MODAL
 // ════════════════════════════════════════════════════════════════════════════
 // ════════════════════════════════════════════════════════════════════════════
@@ -8839,9 +8197,50 @@ window.brandCloseAddModal = brandCloseAddModal;
 window.openAddToDB = openAddToDB;
 window.closeBcAddModal = closeBcAddModal;
 
-// ── Init brand editor & prompt
+// ── Init brand editor
 brandRender();
-aiRefreshPrompt();
+
+// ════════════════════════════════════════════════════════════════════════════
+// MATCHER: JSON file info display + enable/disable toggle
+// ════════════════════════════════════════════════════════════════════════════
+window._matcherUpdateJsonInfo = function() {
+  const jsonRow = document.getElementById('matcherJsonRow');
+  const jsonLabel = document.getElementById('matcherJsonLabel');
+  if (!jsonRow || !jsonLabel) return;
+  const hasSynonyms = typeof jeDB !== 'undefined' && Object.keys(jeDB).length > 0;
+  const sfName = document.getElementById('sfJsonName');
+  const fileName = sfName && sfName.textContent !== 'JSON не загружен' ? sfName.textContent : null;
+  if (fileName || hasSynonyms) {
+    jsonRow.style.display = '';
+    const count = Object.keys(jeDB || {}).length;
+    jsonLabel.innerHTML = `<strong>${fileName || 'JSON'}</strong> — ${count} записей`;
+  } else {
+    jsonRow.style.display = 'none';
+  }
+};
+
+// Hook JSON toggle checkbox to update row style
+(function() {
+  const chk = document.getElementById('matcherJsonEnabled');
+  if (chk) {
+    chk.addEventListener('change', function() {
+      const row = document.getElementById('matcherJsonToggleRow');
+      if (row) row.classList.toggle('disabled', !chk.checked);
+    });
+  }
+})();
+
+// ════════════════════════════════════════════════════════════════════════════
+// BEFOREUNLOAD: warn if JSON has unsaved changes
+// ════════════════════════════════════════════════════════════════════════════
+window.addEventListener('beforeunload', function(e) {
+  if (typeof jeChanges !== 'undefined' && jeChanges > 0) {
+    const msg = 'В базе синонимов есть несохранённые изменения. Они будут потеряны при закрытии вкладки.';
+    e.preventDefault();
+    e.returnValue = msg;
+    return msg;
+  }
+});
 
 // ════════════════════════════════════════════════════════════════════════════
 // EXTENDED JSON LOAD: also parse columnSettings when synonymsInput loads
@@ -8960,19 +8359,35 @@ function toggleSidebar() {
     listEl.style.display = '';
     listEl.innerHTML = list.map(f => `
       <div class="sidebar-file-item sidebar-file-item--supplier">
-        <div class="sf-row">
+        <div class="sf-row sf-supplier-row">
           <span class="sf-icon">📦</span>
-          <span class="sf-name">${sfShorten(f.name, 20)}</span>
+          <span class="sf-name" title="${f.name.replace(/"/g,'&quot;')}">${f.name.length > 18 ? f.name.slice(0,17) + '…' : f.name}</span>
           <span class="sf-type sf-type--supplier">CSV</span>
+          <button class="sf-supplier-del" title="Удалить файл поставщика" onclick="removeSupplierFile('${f.name.replace(/'/g,"\\'")}')">✕</button>
         </div>
-        ${f.rows != null ? `<div class="sf-meta"><strong>${f.rows.toLocaleString('ru')}</strong> строк</div>` : ''}
+      </div>`).join('');
+  }
+
+  // Update monitor slot supplier file list
+  function _monitorUpdateSupplierList(list) {
+    const el = document.getElementById('monitorSupplierFileList');
+    if (!el) return;
+    if (!list || list.length === 0) { el.style.display = 'none'; el.innerHTML = ''; return; }
+    el.style.display = '';
+    el.innerHTML = list.map(f => `
+      <div class="sup-file-row">
+        <span class="sup-file-row-name" title="${f.name.replace(/"/g,'&quot;')}">📦 ${f.name.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</span>
+        <button class="sup-file-row-del" title="Удалить файл поставщика" onclick="removeSupplierFile('${f.name.replace(/'/g,"\\'")}')">✕</button>
       </div>`).join('');
   }
 
   // Expose for use by other code
   window._sfUpdateJson = sfUpdateJson;
   window._sfUpdateMyPrice = sfUpdateMyPrice;
-  window._sfUpdateSuppliers = sfUpdateSuppliers;
+  window._sfUpdateSuppliers = function(list) {
+    sfUpdateSuppliers(list);
+    _monitorUpdateSupplierList(list);
+  };
 
   // Watch for status changes via MutationObserver to sync sidebar
   function watchStatus(id, cb) {
@@ -9005,22 +8420,7 @@ function toggleSidebar() {
     }
   });
 
-  // Sync suppliers status
-  watchStatus('competitorStatus', function(txt) {
-    if (!txt || txt === 'Не загружены') {
-      sfUpdateSuppliers([]);
-      return;
-    }
-    // Parse "file1.csv, file2.xlsx — N строк" or similar
-    const parts = txt.split(/,|;/).map(s => s.trim()).filter(Boolean);
-    const list = parts.map(p => {
-      const rowMatch = p.match(/(\d[\d\s]*)\s*строк/);
-      const rows = rowMatch ? parseInt(rowMatch[1].replace(/\s/g, '')) : null;
-      const name = p.replace(/\(.*?\)/g, '').replace(/—.*$/, '').trim();
-      return { name: name || p, rows };
-    });
-    sfUpdateSuppliers(list.length > 0 ? list : []);
-  });
+  // Note: suppliers sidebar is updated directly via window._sfUpdateSuppliers() on load/remove
 
   // Also hook JSON DB changes for entry count
   if (typeof AppBridge !== 'undefined') {
@@ -9034,8 +8434,19 @@ function toggleSidebar() {
           meta.innerHTML = '<strong>' + count + '</strong> записей в базе';
         }
       }
+      // Update matcher JSON panel
+      setTimeout(function() {
+        if (typeof window._matcherUpdateJsonInfo === 'function') window._matcherUpdateJsonInfo();
+      }, 200);
     });
   }
+
+  // Update matcher JSON info when synonyms status changes
+  watchStatus('synonymsStatus', function() {
+    setTimeout(function() {
+      if (typeof window._matcherUpdateJsonInfo === 'function') window._matcherUpdateJsonInfo();
+    }, 300);
+  });
 })();
 
 </script>
